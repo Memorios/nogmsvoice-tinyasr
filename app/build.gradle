@@ -1,0 +1,83 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing comes from keystore.properties in the repository root (ignored by git; see
+// keystore.properties.example). Without it the release build is signed with the debug key: good enough to
+// try on a TV, but such an APK cannot update a release-signed install and must never be attached to a release.
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+if (keystorePropertiesFile.isFile()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+def releaseSigned = keystoreProperties.containsKey('storeFile')
+if (!releaseSigned) logger.warn('No keystore.properties: release APKs will be signed with the debug key')
+
+android {
+    namespace = 'io.github.mrpitonych.nogmsvoice'
+    compileSdk = 34
+
+    defaultConfig {
+        applicationId = 'io.github.mrpitonych.nogmsvoice'
+        minSdk = 26
+        targetSdk = 34
+        versionCode = 15
+        versionName = '1.5.3'
+        ndk { abiFilters 'armeabi-v7a' }
+    }
+
+    signingConfigs {
+        release {
+            if (releaseSigned) {
+                storeFile = rootProject.file(keystoreProperties['storeFile'])
+                storePassword = keystoreProperties['storePassword']
+                keyAlias = keystoreProperties['keyAlias']
+                keyPassword = keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled = false
+            signingConfig = releaseSigned ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    flavorDimensions = ['channel']
+    productFlavors {
+        internet { dimension = 'channel'; versionNameSuffix = '-internet' }
+        nointernet { dimension = 'channel'; versionNameSuffix = '-nointernet' }
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs'] } }
+
+    packaging {
+        jniLibs { useLegacyPackaging = true }
+    }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    lint {
+        warningsAsErrors = true
+    }
+
+    applicationVariants.all { variant ->
+        variant.outputs.all { output ->
+            def type = variant.buildType.name == 'release' ? '' : "-${variant.buildType.name}"
+            output.outputFileName = "NoGmsVoice-${variant.versionName}${type}.apk"
+        }
+    }
+}

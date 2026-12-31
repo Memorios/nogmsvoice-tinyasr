@@ -8,10 +8,7 @@
 - **Flavours:** `internet` (`INTERNET` permission, in-app pack downloads) and `nointernet` (en-fa only, no `INTERNET` permission at all, download link instead). Both build from the same source.
 - **Packs:** `PackCatalog` / `PackDownloader` — en-fa bundled; `fa`, `en-ru-uk`, `en-es-it-pt`, `fr-de` download on demand from HuggingFace (`TelegramMessenger/TinyASR`), size-verified (gz + expanded), stored in `filesDir/packs/`.
 - **Settings UI:** single page — language (per active pack), pack download/switch, LeanKeyboardF sync toggle, CPU threads 1–4 (default 4, reload on change), live partials, audio source. Refreshes on `onResume()`; selecting the bundled en-fa pack rebuilds the language radios and reloads the model.
-- **QuickAction switch:** `LanguageSwitchActivity` (`singleTop`, `noHistory`, `onNewIntent`) toggles `fa`/`en` via extra `lang=fa|en|toggle`, toast, then finishes.
-- **Removed in testing:** tinylid auto-detect (unreliable on TV, often decided `fa` on silence), `VoiceInteractionService` stand-in for the remote mic key (the key is system-level, same code as the blue Teletext key), debug listen/log section.
-- **Icon:** new mic mark on a rounded dark tile, all mipmap densities + Android 12 adaptive icon.
-- **RAM:** ~79 MB PSS on a Xiaomi S55 (vs ~400–500 MB for Google katniss).
+- **RAM:** ~79 MB on a Xiaomi TV(vs ~400–500 MB for Google katniss).
 
 ## Projects and tools used
 
@@ -46,7 +43,7 @@ adb shell am broadcast -n io.github.mrpitonych.nogmsvoice/.WarmupReceiver
 
 ## Privacy
 
-No TV IP, Wi-Fi name, serial, Android ID, or account appears in code, docs, or commits. Recognition is offline; the `internet` flavour uses the network only for pack downloads.
+Recognition is offline; the `internet` flavour uses the network only for pack downloads.
 
 ---
 

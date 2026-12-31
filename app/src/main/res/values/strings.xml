@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">NoGmsVoice</string>
+    <string name="service_label">NoGmsVoice (English / Persian, offline, tinyasr)</string>
+    <string name="settings_subtitle">Offline voice recognition</string>
+    <string name="settings_recognition">Recognition</string>
+    <string name="settings_preferences">Preferences</string>
+    <string name="settings_language">Recognition language</string>
+    <string name="settings_sync">Sync with LeanKeyboardF</string>
+    <string name="settings_sync_hint">Follows the keyboard language when you switch it. Needs the LeanKeyboardF broadcast patch.</string>
+    <string name="settings_threads">CPU threads</string>
+    <string name="settings_live_partials">Live partial results</string>
+    <string name="settings_live_hint">Send partial results to apps that ask for them (EXTRA_PARTIAL_RESULTS). LeanKeyboardF asks, but currently ignores them.</string>
+    <string name="settings_audio">Microphone source</string>
+    <string name="audio_voice_recognition">voice_recognition</string>
+    <string name="audio_mic">mic</string>
+    <string name="settings_footer">Changes apply to the next utterance. Recognition is offline; the internet flavour only uses the network for pack downloads.</string>
+    <string name="settings_pack">Model pack</string>
+    <string name="settings_download_pack">Download / switch pack</string>
+    <string name="settings_download_link">Open download link</string>
+    <string name="settings_nointernet_hint">No-internet flavour: en-fa only, no INTERNET permission. Download other packs from HuggingFace.</string>
+    <string name="settings_switch">QuickAction switch</string>
+    <string name="switch_hint">Activity: io.github.mrpitonych.nogmsvoice/.LanguageSwitchActivity — extra lang = fa, en or toggle (default). Toggles the recognition language.</string>
+</resources>

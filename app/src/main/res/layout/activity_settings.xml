@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+            <ImageView android:layout_width="64dp" android:layout_height="64dp"
+                android:src="@mipmap/ic_launcher" android:contentDescription="@string/app_name"
+                android:scaleType="fitCenter" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:layout_marginStart="16dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/app_name" android:textSize="24sp" android:textColor="#e8f0f8" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/settings_subtitle" android:textSize="14sp" android:textColor="#9fb3c8" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/settings_card"
+            android:padding="16dp" android:layout_marginTop="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_recognition" android:textSize="18sp" android:textColor="#e8f0f8" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_language" android:textSize="15sp" android:textColor="#c9d6e5"
+                android:layout_marginTop="12dp" />
+            <RadioGroup android:id="@+id/language_group" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:layout_marginTop="8dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_pack" android:textSize="15sp" android:textColor="#c9d6e5"
+                android:layout_marginTop="16dp" />
+            <Spinner android:id="@+id/pack" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+            <Button android:id="@+id/download_pack" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="@string/settings_download_pack"
+                android:layout_marginTop="8dp" />
+            <TextView android:id="@+id/pack_status" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textSize="13sp" android:textColor="#9fb3c8"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/settings_card"
+            android:padding="16dp" android:layout_marginTop="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_preferences" android:textSize="18sp" android:textColor="#e8f0f8" />
+            <CheckBox android:id="@+id/sync_keyboard" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/settings_sync"
+                android:layout_marginTop="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_sync_hint" android:textSize="13sp" android:textColor="#9fb3c8" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_threads" android:textSize="15sp" android:textColor="#c9d6e5"
+                android:layout_marginTop="16dp" />
+            <Spinner android:id="@+id/threads" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="8dp" />
+            <CheckBox android:id="@+id/live_partials" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:text="@string/settings_live_partials"
+                android:layout_marginTop="12dp" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_live_hint" android:textSize="13sp" android:textColor="#9fb3c8" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_audio" android:textSize="15sp" android:textColor="#c9d6e5"
+                android:layout_marginTop="16dp" />
+            <RadioGroup android:id="@+id/audio_group" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+                <RadioButton android:id="@+id/audio_voice_recognition" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/audio_voice_recognition" />
+                <RadioButton android:id="@+id/audio_mic" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="@string/audio_mic" />
+            </RadioGroup>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/settings_card"
+            android:padding="16dp" android:layout_marginTop="12dp">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/settings_switch" android:textSize="18sp" android:textColor="#e8f0f8" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="@string/switch_hint" android:textSize="13sp" android:textColor="#9fb3c8"
+                android:layout_marginTop="8dp" />
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/settings_footer" android:textSize="13sp" android:textColor="#9fb3c8"
+            android:layout_marginTop="16dp" />
+    </LinearLayout>
+</ScrollView>

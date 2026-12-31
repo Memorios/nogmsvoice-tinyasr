@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Android 11 checks the calling app's microphone permission through the recognizer, so the recognizer
+         has to be able to see that app, and the caller can be any app on the TV. Without this every caller
+         gets ERROR_INSUFFICIENT_PERMISSIONS. The lint rule is Google Play policy; this app is not on Play. -->
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
@@ -31,6 +34,7 @@
             </intent-filter>
         </activity>
 
+        <!-- A system recognizer is reachable by every app: that is the point of it. -->
         <service
             android:name=".TinyAsrRecognitionService"
             android:exported="true"
@@ -45,6 +49,8 @@
                 android:resource="@xml/recognition_service" />
         </service>
 
+        <!-- adb shell am broadcast -n io.github.mrpitonych.nogmsvoice/.WarmupReceiver
+             DUMP is held by adb's shell and granted to no installed app, so only ADB can send it. -->
         <receiver
             android:name=".WarmupReceiver"
             android:exported="true"

@@ -23,6 +23,9 @@ android {
         targetSdk = 34
         versionCode = 15
         versionName = '1.5.3'
+        // 32-bit ARM runs on most ARM TVs and boxes, 64-bit ones included (the first target, a Xiaomi S55,
+        // is 32-bit only); 64-bit-only Android builds are rare outside phones. The other ABIs would add
+        // about 10 MB to the APK.
         ndk { abiFilters 'armeabi-v7a' }
     }
 
@@ -39,11 +42,14 @@ android {
 
     buildTypes {
         release {
+            // No R8: native JNI, no reflection to protect, and the model is in the assets anyway.
             minifyEnabled = false
             signingConfig = releaseSigned ? signingConfigs.release : signingConfigs.debug
         }
     }
 
+    // internet: INTERNET permission + pack downloads in the UI.
+    // nointernet: en-fa only, no INTERNET permission at all (download link instead).
     flavorDimensions = ['channel']
     productFlavors {
         internet { dimension = 'channel'; versionNameSuffix = '-internet' }
@@ -57,9 +63,11 @@ android {
     sourceSets { main { jniLibs.srcDirs = ['src/main/jniLibs'] } }
 
     packaging {
+        // libtinyasr.so is extracted at install.
         jniLibs { useLegacyPackaging = true }
     }
 
+    // No Google-encrypted dependency block in the APK: nothing outside Play reads it.
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -81,3 +89,4 @@ android {
         }
     }
 }
+
